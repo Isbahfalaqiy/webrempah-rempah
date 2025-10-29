@@ -1,0 +1,261 @@
+/* ===== Global ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f7f9fc;
+  padding: 40px 20px;
+  line-height: 1.6;
+}
+
+/* ===== Tombol Kembali ===== */
+.btn-back {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 10px 15px;
+  background-color: #28a745;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.btn-back:hover {
+  background-color: #218838;
+}
+
+/* ===== Detail Produk ===== */
+.product-section {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.product-container {
+  display: flex;
+  gap: 40px;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+}
+
+.product-image {
+  flex: 1;
+  min-width: 300px;
+}
+
+.product-image img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.product-info {
+  flex: 2;
+  min-width: 300px;
+}
+
+.product-info h1 {
+  font-size: 26px;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.product-info p {
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 16px;
+}
+
+.product-info h2 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #28a745;
+  font-size: 20px;
+  border-bottom: 2px solid #28a745;
+  display: inline-block;
+  padding-bottom: 3px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+table th, table td {
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  text-align: left;
+  font-size: 14px;
+  color: #555;
+}
+
+table th {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+/* ===== GRADE SECTION ===== */
+.grade-section {
+  max-width: 1200px;
+  margin: 80px auto 0;
+  background-color: #fff; /* Sama seperti bagian atas */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1); /* Bayangan lembut */
+  padding: 40px 30px;
+  text-align: center;
+}
+
+.grade-title {
+  font-size: 26px;
+  color: #28a745;
+  text-align: center;
+  margin-bottom: 60px;
+  border-bottom: 2px solid #28a745;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+.grade-title h2 {
+  text-align: center;
+}
+
+/* ===== Timeline (Alur Garis Horizontal) ===== */
+.grade-timeline {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  flex-wrap: nowrap;
+  gap: 20px;
+  padding: 20px 60px;
+  margin-top: 30px;
+}
+/* Hilangkan garis jika hanya ada satu grade */
+.single-grade .grade-timeline::before {
+  display: none;
+}
+
+/* Garis penghubung antar grade */
+.grade-timeline::before {
+  content: "";
+  position: absolute;
+  top: 80px;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  background-color: #d0d0d0;
+  z-index: 0;
+}
+
+/* ===== Kotak Grade ===== */
+.grade-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 300px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grade-box:hover {
+  transform: translateY(-5px);
+}
+
+/* Bulatan Grade */
+.grade-box .circle {
+  width: 70px;
+  height: 70px;
+  background-color: #28a745;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 auto 15px auto;
+  z-index: 2;
+  position: relative;
+}
+
+/* Judul & Tabel Harga */
+.grade-box h3 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.grade-box table {
+  font-size: 13px;
+  width: 100%;
+  border: none;
+  margin-top: 5px;
+}
+
+.grade-box table td {
+  border: none;
+  padding: 5px 0;
+  text-align: left;
+}
+
+.grade-box table td:first-child {
+  color: #555;
+  width: 60%;
+}
+
+.grade-box table td:last-child {
+  text-align: right;
+  color: #333;
+  font-weight: 500;
+}
+
+/* ===== RESPONSIVE (HP & Tablet) ===== */
+@media (max-width: 950px) {
+  .grade-timeline {
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+    padding: 0;
+  }
+
+  .grade-timeline::before {
+    width: 4px;
+    height: 90%;
+    left: 50%;
+    top: 5%;
+    transform: translateX(-50%);
+  }
+
+  .grade-box {
+    width: 85%;
+  }
+
+  .grade-box::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 4px;
+    height: 40px;
+    background-color: #d0d0d0;
+    transform: translateX(-50%);
+    z-index: 0;
+  }
+
+  .grade-box:first-child::before {
+    display: none;
+  }
+}
